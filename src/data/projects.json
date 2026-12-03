@@ -106,6 +106,106 @@
    "repo": "https://github.com/ayushgawai/LabelLoop"
   },
   {
+   "slug": "av-label-triage",
+   "title": "AV Label Triage",
+   "area": "autonomy",
+   "where": "Independent research · perception data quality · KITTI, Cityscapes, nuImages · 2026",
+   "summary": "Finds the pedestrians and cyclists a labeling vendor missed, certifies how much of a delivery is defective, and says accept or reject with a guarantee that holds however early you stop.",
+   "film": {
+    "type": "yt",
+    "id": "IE9dQSowqz4",
+    "label": "AV Label Triage film"
+   },
+   "facts": [
+    {
+     "k": "3.7×",
+     "v": "more missing people found than random review in the same 500-image budget (recall 0.281 vs 0.076)"
+    },
+    {
+     "k": "300 = 600",
+     "v": "a 300-image risk-band audit is as precise as a 600-image random audit"
+    },
+    {
+     "k": "0 of 20,500",
+     "v": "simulated KITTI deliveries with a wrong accept or reject call"
+    },
+    {
+     "k": "131 of 577",
+     "v": "images audited before ACCEPT on KITTI drive 0101; 446 never opened"
+    },
+    {
+     "k": "19×",
+     "v": "the missing-person AP of the closest published method (0.286 vs 0.015)"
+    },
+    {
+     "k": "6 of 6",
+     "v": "golden questions answered through NVIDIA Auto Ontology over MCP, four live runs"
+    }
+   ],
+   "deep": [
+    "The problem: a perception data lead receives a labeled batch and must accept it or reopen it. The most common and most consequential error is a missing pedestrian or cyclist. Against crowd-validated truth, 1 in 16 KITTI evaluation images (6.25%) has one.",
+    "Find: every image is scanned at full resolution and as three overlapping 640 px tiles, which raises the share of misses any detector can reach (strict recall ceiling 0.89 full-frame, 0.95 tiled). Three open-vocabulary detectors, Grounding DINO, LLMDet and OWLv2, were chosen out of seven on separate development drives by a rule written before any test. Boxes that overlap an existing label or a DontCare region are dropped, and the rest are ranked by how strongly the detectors agree.",
+    "Queue results: within 500 suggestions the ensemble recovers 28.1% of missing VRUs, versus 7.6% for full review of the same number of random images. Under the label-error metric of the closest prior work (Klees et al.) the reproduction matches its KITTI result (AP 0.583 vs 0.588); on the missing-VRU task that protocol reaches AP 0.015 and this queue 0.286. Frozen on KITTI, the same settings reach recall 0.454 at 500 on Cityscapes.",
+    "Certify: the queue's scores split images into risk strata, and a prediction-powered stratified (Neyman) audit estimates the defective share with a finite-population interval. It matches the median width of a 600-image simple random audit with 300 images, at coverage slightly below nominal; exact and anytime-valid designs keep coverage but need more images.",
+    "Decide: before the audit starts, a random permutation of every image is drawn and hashed, so the order cannot be cherry-picked. Reviewers see one image at a time without the queue's suggestions. A betting confidence sequence on the defect rate returns ACCEPT, REJECT or KEEP AUDITING at a contract threshold (τ = 0.10 or 0.20, α = 0.05) and stays valid under optional stopping. In 20,500 simulated KITTI audits at τ = 0.10 it made no wrong decision; on Cityscapes, frozen, the wrong rate was 0.12%, far below α. The live run on drive 0101 accepted after 131 of 577 images.",
+    "Ask: review events, audit results and per-delivery aggregates are exported to a dedicated PostgreSQL warehouse and described to NVIDIA Auto Ontology with a native semantic model. Through the upstream MCP server with OAuth, six golden questions passed 6 of 6 in four consecutive live runs. Early runs failed on a case mismatch and on a column the model mistook for a vendor; the fixes went into the semantic model, not the check. A deterministic guard refuses causal questions such as which vendor caused the misses.",
+    "Negative results, kept: newer detectors chosen by the same rule were not measurably better than a 2023 stack on held-out images, and SAM 3 was not chosen; ranking by similarity to a few known misses trailed plain ensembling on KITTI and Cityscapes; two independent re-annotations of COCO agree only at Cohen's κ = 0.65, so any certified rate is relative to a stated guideline and reviewer pool.",
+    "Shipping: a Typer CLI (avtriage import, index, serve, audit, accept), a FastAPI service with a keyboard-driven review app and a React + TypeScript viewer, SQLite for review history and Parquet for bulk records, a Docker image that starts on a synthetic case, and a file-only accept/reject path. A research paper in which every number is a generated macro, 180+ tests and a read-only verifier that checks every published result against the artifacts.",
+    "Status, stated plainly: this is a research prototype. Fixture scenes and scripted decisions are synthetic, the live-run reviewer is the validated truth, and human validation of the review app remains open."
+   ],
+   "decisions": [
+    {
+     "h": "Rules before results",
+     "b": "Detectors were chosen on development drives by a rule fixed in advance, and test numbers were read only after."
+    },
+    {
+     "h": "Order hashed up front",
+     "b": "The audit order is a seeded permutation, hashed before the first image, and the verifier rejects an edited order file."
+    },
+    {
+     "h": "Reviewers blind to the queue",
+     "b": "The audit view shows full frames and original labels only, so suggestions cannot steer a decision."
+    },
+    {
+     "h": "Stop early, stay valid",
+     "b": "An anytime-valid confidence sequence means a lead can stop the moment the answer is clear without breaking the guarantee."
+    },
+    {
+     "h": "Numbers from code",
+     "b": "Every figure in the README, paper and film is regenerated from committed aggregate artifacts and checked by a verifier."
+    },
+    {
+     "h": "Models answer, SQL certifies",
+     "b": "Fractions and bounds are precomputed and read back through SQL; the language model only routes the question."
+    }
+   ],
+   "stack": [
+    "Python",
+    "PyTorch",
+    "Transformers",
+    "Grounding DINO",
+    "LLMDet",
+    "OWLv2",
+    "Typer",
+    "FastAPI",
+    "React + TypeScript",
+    "SQLite",
+    "Parquet",
+    "PostgreSQL",
+    "NVIDIA Auto Ontology (MCP)",
+    "NVIDIA NIM",
+    "Docker",
+    "pytest"
+   ],
+   "related": [
+    "scene-miner",
+    "trajectory",
+    "labelloop"
+   ],
+   "owned": "Solo project: the research question, the code, the evaluation on KITTI, Cityscapes, COCO and nuImages, the paper and the film.",
+   "repo": "https://github.com/ayushgawai/av-label-triage"
+  },
+  {
    "slug": "sentinel",
    "title": "Sentinel AI",
    "area": "ai",
@@ -2217,6 +2317,97 @@
     "obstacle",
     "iot-garden"
    ]
+  },
+  {
+   "slug": "smokesentry",
+   "title": "SmokeSentry",
+   "area": "ai",
+   "where": "SJSU DATA 255 · team of four · wildfire camera AI · 2026",
+   "summary": "Early wildfire smoke detection from mountaintop cameras: 45 tiles per frame, a frozen DINOv2 encoder trained from frame-level labels, and an 8-frame GRU that treats time as evidence.",
+   "film": {
+    "type": "yt",
+    "id": "-1KdbJYoFGY",
+    "label": "SmokeSentry demo"
+   },
+   "facts": [
+    {
+     "k": "4.86 → 2.04",
+     "v": "false-alarm events per camera-hour on held-out fires once the model reads 8 frames"
+    },
+    {
+     "k": "0.795",
+     "v": "test AP over 57 held-out fires for the 8-frame GRU (3 seeds), vs 0.762 single-frame"
+    },
+    {
+     "k": "51 ms",
+     "v": "per frame for all 45 tiles on an RTX 5080 laptop GPU"
+    },
+    {
+     "k": "0.876",
+     "v": "validation AP for frozen DINOv2, where MobileNetV3 collapsed to 0.543"
+    },
+    {
+     "k": "42",
+     "v": "temporal runs swept on validation, each scored once on test at its validation settings"
+    },
+    {
+     "k": "41,447",
+     "v": "real archived frames from 524 HPWREN fire sequences"
+    }
+   ],
+   "deep": [
+    "Data: the FIgLib archive of the HPWREN mountaintop camera network, 524 usable sequences and 41,447 frames, about one frame a minute, resized and cropped to 1856 × 1040. Splits are by fire, never by frame, and the 9 boxed check fires are never trained on.",
+    "Tiling: each frame becomes a 5 × 9 grid of 224 px tiles at stride 204, so neighbours overlap by 20 px and a small plume on a distant ridge is not lost in a wide view.",
+    "Weak supervision: FIgLib gives one label per frame and no smoke masks. The encoder is trained with multiple-instance learning, where the frame score is the maximum of its 45 tile scores. Positives in the first 180 s after ignition, which are often visually empty at tile scale, are left out of the training loss.",
+    "Encoders: MobileNetV3-Large collapsed under weak labels (validation AP 0.543, ROC-AUC 0.557) while its tuned F1 looked fine, because F1 on a roughly 50% positive split rewards always-positive. The tile labels held zero positive tiles. A frozen DINOv2 ViT-S/14 reached validation AP 0.876 under the same labels and became the encoder for the temporal study. Its 384-d tile features are cached once, so temporal heads train in minutes.",
+    "Time: a GRU reads each tile's last 8 features together with the real gaps between frames, and a cross-tile transformer combines 45 tiles into one smoke probability. The 8-frame window adds about 0.03 test AP over the single-frame encoder (the 95% interval over fires excludes zero) and cuts false-alarm events from 4.86 to 2.04 per camera-hour. Four-frame windows did not help, and the liquid CfC head collapsed to a constant in 8 of 12 runs.",
+    "Evaluation discipline: thresholds and the alarm rule (score at least θ for k consecutive frames) are chosen on validation only. Every finished model, both encoders, the detector and all 42 temporal runs, was scored once on test at its validation-fixed settings, so nothing was picked on test.",
+    "My part: the data pipeline and every GPU experiment. I downloaded and indexed FIgLib and audited the data facts, trained the MobileNetV3 and frozen DINOv2 encoders and built their feature caches, ran the 42-run temporal sweep, scored every model once on test, benchmarked latency on GPU and CPU (51.42 ms and 0.88 s per frame, forward pass only), and built the replay dashboard used in the demo: it replays archived fires with each run's validation-chosen alarm rule over a WebSocket and validates every input.",
+    "Team: one teammate set up the repository, the sweep tooling, the operating-point analysis and the report; one built the DINOv2 encoder support and the latency tooling and reviewed for correctness; one trained the D-Fire YOLO11 detector, produced the Grad-CAM explanations and tagged cloudy fires."
+   ],
+   "decisions": [
+    {
+     "h": "Time as evidence",
+     "b": "Real smoke grows and persists while clouds and glare flicker, so the alarm reads 8 frames, not 1."
+    },
+    {
+     "h": "Tiles, not the whole view",
+     "b": "A plume a few pixels wide survives in a 224 px tile; it vanishes in a downscaled panorama."
+    },
+    {
+     "h": "Learn from frame labels",
+     "b": "Multiple-instance learning lets the model find smoke tiles with no masks at all."
+    },
+    {
+     "h": "Validation picks, test reports",
+     "b": "Every threshold and alarm rule is fixed on validation; test is scored once."
+    },
+    {
+     "h": "AP over F1",
+     "b": "Model selection uses average precision, because F1 on a balanced split rewards a collapsed always-positive model."
+    }
+   ],
+   "stack": [
+    "Python",
+    "PyTorch",
+    "DINOv2 ViT-S/14",
+    "MobileNetV3",
+    "GRU · LSTM · CfC",
+    "Multiple-instance learning",
+    "YOLO11",
+    "Grad-CAM",
+    "FastAPI + WebSockets",
+    "Parquet",
+    "pytest",
+    "ruff"
+   ],
+   "related": [
+    "sentinel",
+    "carbonshift",
+    "av-label-triage"
+   ],
+   "owned": "Team project for SJSU DATA 255 (four people). I owned the data pipeline and every GPU experiment, the held-out test scoring, the latency benchmarks and the replay dashboard.",
+   "repo": "https://github.com/NAMAN-CHHEDA/smokesentry"
   }
  ]
 }

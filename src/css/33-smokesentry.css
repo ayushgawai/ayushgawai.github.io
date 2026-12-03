@@ -1,0 +1,39 @@
+/* SmokeSentry page: the tiled camera sketch and its score timeline. Shared layout from 31-labelloop.css (.ll-page), result bars from 32-avtriage.css. */
+.ss-fig { margin: calc(var(--u) * 1.5) 0 0; }
+.ss-svg { display: block; width: 100%; height: auto; max-height: 620px; overflow: visible; }
+.ss-fig figcaption { text-align: center; color: var(--ink-3); margin-top: 6px; }
+.ss-camframe { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+.ss-ridge3 { fill: #B7BFB4; } .ss-ridge2 { fill: #8E9A88; } .ss-ridge1 { fill: #67735F; }
+.ss-ridge1, .ss-ridge2, .ss-ridge3 { stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.ss-cloud path { fill: #fff; stroke: #9AA3AE; stroke-width: 1.6; }
+.ss-plume circle { fill: #D8D5CC; stroke: #8E8B82; stroke-width: 1.6; }
+.ss-tiles .g { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 1; }
+.ss-tiles rect.h { fill: #F08A24; stroke: #C2560C; stroke-width: 3; opacity: 0; }
+.ss-hud { font-size: 15px; fill: #fff; paint-order: stroke; stroke: rgba(31,35,41,.55); stroke-width: 3px; }
+.ss-red { font-size: 22px; fill: #fff; paint-order: stroke; stroke: var(--red); stroke-width: 5px; }
+.ss-n { opacity: 0; transition: opacity .25s; }
+.ss-n.on, .ss-fig:not(.js) .ss-n { opacity: 1; }
+.ss-alert rect { fill: var(--red); stroke: var(--ink); stroke-width: 1.6; }
+.ss-alert text { font-size: 22px; font-weight: 800; fill: #fff; letter-spacing: .14em; }
+.ss-axis { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.ss-theta { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 8 6; }
+.ss-thetat { font-size: 24px; fill: var(--red); }
+.ss-win { fill: rgba(35, 70, 176, .08); stroke: rgba(35, 70, 176, .5); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.ss-wint { font-size: 17px; fill: var(--blue); }
+.ss-raw { fill: none; stroke: #8C929B; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.ss-gru { fill: none; stroke: #E0701A; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.ss-tick { font-size: 13px; fill: var(--ink-3); }
+.ss-key text { font-size: 17px; fill: var(--ink-2); }
+.ss-status { display: none; }
+
+.ss-loop .ss-dot { fill: var(--blue); }
+.ss-loop .ss-hot { fill: #F08A24; }
+.ss-loop .ink-thin { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.ss-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 1000px) { .ss-shots { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) {
+  .ss-hud, .ss-cloudnote, .ss-wint, .ss-key { display: none; }
+  .ss-fig.js .ss-status { display: block; min-height: 3em; margin: 4px 0 0; text-align: center; color: var(--blue); font-size: var(--t-md); }
+  .ss-alert text { font-size: 30px; }
+}

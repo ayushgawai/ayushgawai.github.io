@@ -48,11 +48,11 @@ def drop(html, *sels):
         a, b = find(html, s); html = html[:a] + html[b:]
     return html
 
-def part(section, sels, attrs=""):
+def part(section, sels, attrs="", cls=""):
     """A slim copy of a section holding only the chosen blocks. Keeps the section id so its scoped CSS/JS still apply."""
     h = frag(section)
     inner = "\n".join(re.sub(r"^(<\w+)", r'\1 data-part', take(h, s).replace(" hidden>", ">"), count=1) for s in sels)
-    return f'<section class="chapter chapter--part" id="{section}" {attrs}>\n<div class="page part-page">\n{inner}\n</div>\n</section>'
+    return f'<section class="chapter chapter--part{" " + cls if cls else ""}" id="{section}" {attrs}>\n<div class="page part-page">\n{inner}\n</div>\n</section>'
 
 def data_pipe(pipe):
     h = frag("data")
@@ -78,7 +78,9 @@ PROJECT_BLOCK = {
     "blast": lambda: part("agents", ["#p-blast"]),
     "obstacle": lambda: part("robots", ["#p-obstacle"]),
     "warehouse": lambda: part("robots", ["#p-warehouse"]),
-    "labelloop": lambda: part("labelloop", ["#p-labelloop"]),
+    "labelloop": lambda: part("labelloop", ["#p-labelloop"], cls="ll-page"),
+    "av-label-triage": lambda: part("avtriage", ["#p-avtriage"], cls="ll-page"),
+    "smokesentry": lambda: part("smokesentry", ["#p-smokesentry"], cls="ll-page"),
     "transit": lambda: data_pipe("transit"),
     "transitrisk": lambda: part("data", ["#p-transitrisk"]),
     "wikirisk": lambda: part("data", ["#p-wikirisk"]),
@@ -287,8 +289,8 @@ def xp_gallery(items):
   </div></div>
 </section>"""
 
-SHOWCASE = ["labelloop", "sentinel", "leo", "carbonshift", "blast", "transit", "multiplayer-agents", "query-engine", "iot-garden"]   # owner's order; the rest follow, films first
-THUMB = {"labelloop": "assets/img/labelloop/yt-thumb.webp", "sentinel": "assets/img/demos/sentinel.webp", "blast": "assets/img/demos/blast-radius.webp", "carbonshift": "assets/img/demos/carbonshift-demo.webp"}
+SHOWCASE = ["labelloop", "av-label-triage", "sentinel", "leo", "carbonshift", "blast", "transit", "multiplayer-agents", "query-engine", "iot-garden"]   # owner's order; the rest follow, films first
+THUMB = {"labelloop": "assets/img/labelloop/yt-thumb.webp", "av-label-triage": "assets/img/avtriage/thumb.webp", "smokesentry": "assets/img/smokesentry/thumb.webp", "sentinel": "assets/img/demos/sentinel.webp", "blast": "assets/img/demos/blast-radius.webp", "carbonshift": "assets/img/demos/carbonshift-demo.webp"}
 
 def card_media(it):
     f, t = it.get("film"), _esc(it["title"])

@@ -1,0 +1,103 @@
+/* AV Label Triage page: the three-question sketch, the lane diagram, result bars. Layout pieces it shares with LabelLoop live in 31-labelloop.css (.ll-page). */
+
+/* three panels, one clock: find → certify → decide */
+.av3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: calc(var(--u) * 2); }
+.av3-p { margin: 0; background: var(--paper-card); border: 2px solid var(--ink); border-radius: 10px 14px 9px 12px; padding: 14px 14px 10px;
+  box-shadow: var(--shadow-card); transition: background .35s, transform .35s; }
+.av3-p.on { background: #FFFBEA; transform: translateY(-3px); }
+.av3-p h4 { margin: 0 0 6px; font: 700 1.15rem/1.1 var(--f-print); display: flex; align-items: center; gap: 8px; }
+.av3-p h4 span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--ink); font: 700 13px/1 var(--f-hand); background: var(--paper); }
+.av3-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.av3-cap { margin: 4px 0 0; font-size: var(--t-sm); line-height: 1.35; color: var(--ink-3); }
+
+.av3-frame { fill: #F6F3EA; stroke: var(--ink); stroke-width: 2; }
+.av3-ink { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.av3-fillc { fill: #E7E2D4; }
+.av3-faint { fill: none; stroke: var(--ink-3); stroke-width: 1.2; opacity: .55; }
+.av3-dash { fill: none; stroke: var(--ink-3); stroke-width: 2; }
+.av3-ped circle, .av3-ped path:first-of-type { fill: var(--paper-card); }
+.av3-ped * { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.av3-ped path:last-child { fill: none; }
+.av3-gt { fill: none; stroke: var(--green); stroke-width: 2.6; }
+.av3-gtt { font-size: 15px; fill: var(--green); }
+.av3-tiles rect { fill: rgba(35, 70, 176, .06); stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 6 5; opacity: 0; transition: opacity .25s; }
+.av3-tiles rect.on { opacity: 1; }
+.av3-det rect { fill: none; stroke: #4F74D9; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.av3-det rect:nth-child(2) { stroke: #2346B0; } .av3-det rect:nth-child(3) { stroke: #7C95E0; }
+.av3-det { opacity: 0; transition: opacity .3s; }
+.av3-det.on { opacity: 1; }
+.av3-missbox { fill: rgba(210, 65, 47, .08); stroke: var(--red); stroke-width: 3; }
+.av3-misstag { fill: var(--red); }
+.av3-misst { font-size: 11px; font-weight: 700; fill: #fff; letter-spacing: .04em; }
+.av3-drop { font-size: 16px; fill: var(--ink-3); }
+.av3-qcard { fill: #fff; stroke: var(--ink); stroke-width: 1.6; filter: drop-shadow(0 3px 5px rgba(31,35,41,.14)); }
+.av3-qt { font-size: 15px; font-weight: 700; fill: var(--ink); }
+.av3-qs { font-size: 16px; fill: var(--red); }
+.av3-n { opacity: 0; transition: opacity .3s; }
+.av3-n.on { opacity: 1; }
+
+.av3-band { stroke: none; }
+.av3-bh { fill: rgba(210, 65, 47, .10); } .av3-bm { fill: rgba(232, 180, 40, .14); } .av3-bl { fill: rgba(31, 35, 41, .05); }
+.av3-bt { font-size: 15px; fill: var(--ink-2); }
+.av3-sq rect { fill: #fff; stroke: var(--ink-3); stroke-width: 1.2; opacity: 0; transition: opacity .25s, fill .25s; }
+.av3-sq rect.in { opacity: 1; }
+.av3-sq rect.pick { fill: var(--ink); stroke: var(--ink); }
+.av3-cit { font-size: 16px; fill: var(--ink-2); }
+.av3-cit2 { fill: var(--green); }
+.av3-cin { font-size: 13px; fill: var(--ink-3); }
+.av3-ci { fill: none; stroke: var(--ink-2); stroke-width: 2.4; stroke-linecap: round; }
+.av3-ci-g { stroke: var(--green); }
+.av3-cid { fill: var(--ink-2); } .av3-cid-g { fill: var(--green); }
+.av3-same { font-size: 15px; fill: var(--ink-3); }
+
+.av3-axis { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.av3-grid { fill: none; stroke: var(--ink-3); stroke-width: 1; opacity: .25; }
+.av3-tick { font-size: 12px; fill: var(--ink-3); }
+.av3-tau { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 7 5; }
+.av3-taut { font-size: 14px; fill: var(--red); }
+.av3-area { fill: rgba(46, 125, 91, .14); }
+.av3-ub { fill: none; stroke: var(--green); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.av3-end { fill: var(--green); }
+.av3-count { font-size: 15px; font-weight: 700; fill: var(--ink); }
+.av3-stamp rect { fill: rgba(255,255,255,.75); stroke: var(--green); stroke-width: 3.5; }
+.av3-stamp text { font-size: 30px; font-weight: 800; fill: var(--green); letter-spacing: .08em; }
+.av3-never { font-size: 16px; fill: var(--ink-2); }
+
+/* lane diagram: four lanes, a pulse walks along each */
+.avt-arch { display: grid; gap: 14px; }
+.avt-lane { display: grid; grid-template-columns: 92px 1fr; align-items: stretch; gap: 12px; }
+.avt-lt { margin: 0; display: grid; place-items: center; font-size: var(--t-lg); color: #fff; background: var(--c); border-radius: 8px; transform: rotate(-1.2deg); }
+.avt-lane ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 26px; }
+.avt-lane li { position: relative; background: var(--paper-card); border: 1.6px solid var(--ink); border-radius: 6px; padding: 9px 11px; font-size: var(--t-sm); line-height: 1.3; color: var(--ink-2); }
+.avt-lane li b { display: block; font: 700 1rem/1.15 var(--f-print); color: var(--ink); margin-bottom: 2px; }
+.avt-lane li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -23px; width: 20px; height: 12px; transform: translateY(-50%);
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12'%3E%3Cpath d='M1 6 Q8 4 19 6 M14 1.5 L20 6 L14 10.5' fill='none' stroke='%231F2329' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.avt-arch.is-visible li { animation: avt-pulse 4.2s calc(var(--i) * .55s) infinite; }
+@keyframes avt-pulse { 0%, 22%, 100% { box-shadow: 0 0 0 0 transparent; background: var(--paper-card); } 8% { box-shadow: 0 0 0 3px var(--c); background: #FFFBEA; } }
+
+/* result bars grow when they scroll in */
+.avt-res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+.avt-r { background: var(--paper-card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 14px 16px 10px; box-shadow: var(--shadow-card); }
+.avt-r h4 { margin: 0 0 10px; font: 700 1rem/1.25 var(--f-print); }
+.avt-bar { display: grid; grid-template-columns: 130px 1fr 52px; align-items: center; gap: 10px; margin: 6px 0; font-size: var(--t-sm); color: var(--ink-2); }
+.avt-bar i { display: block; height: 16px; border-radius: 3px; background: var(--ink-3); width: 0; transition: width 1.1s var(--ease-out); }
+.avt-res.is-visible .avt-bar i { width: var(--w); }
+.avt-win i { background: var(--green); }
+.avt-bar b { font: 700 1rem/1 var(--f-print); color: var(--ink); text-align: right; }
+.avt-win b { color: var(--green); }
+.avt-x { margin: 4px 0 0; text-align: right; color: var(--red); font-size: var(--t-md); }
+
+@media (max-width: 1000px) {
+  .av3 { grid-template-columns: 1fr; max-width: 560px; }
+  .avt-lane { grid-template-columns: 1fr; }
+  .avt-lt { justify-self: start; padding: 4px 14px; }
+  .avt-lane ol { grid-auto-flow: row; gap: 22px; max-width: 520px; }
+  .avt-lane li:not(:last-child)::after { top: auto; bottom: -19px; right: auto; left: 22px; transform: rotate(90deg); }
+  .avt-res { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) { .avt-bar { grid-template-columns: 104px 1fr 44px; } }
+@media (prefers-reduced-motion: reduce) { .avt-arch.is-visible li { animation: none; } .avt-bar i { transition: none; } }
+@media (max-width: 600px) {
+  .avt-lane ol { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .avt-lane li:not(:last-child)::after { display: none; }
+}

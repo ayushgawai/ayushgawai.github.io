@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmokeSentry — Ayush Gawai</title>
+<meta name="description" content="SmokeSentry: Early wildfire smoke detection from mountaintop cameras: 45 tiles per frame, a frozen DINOv2 encoder trained from frame-level labels, and an 8">
+<meta name="author" content="Ayush Gawai">
+<meta name="theme-color" content="#F6F5F0">
+<link rel="canonical" href="https://ayushgawai.github.io/project/smokesentry.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SmokeSentry — Ayush Gawai">
+<meta property="og:description" content="SmokeSentry: Early wildfire smoke detection from mountaintop cameras: 45 tiles per frame, a frozen DINOv2 encoder trained from frame-level labels, and an 8">
+<meta property="og:url" content="https://ayushgawai.github.io/project/smokesentry.html">
+<meta property="og:image" content="https://ayushgawai.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,400&family=Shantell+Sans:wght,BNCE,INFM@300..800,-100..100,0..100&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ayush Gawai","url":"https://ayushgawai.github.io/","jobTitle":"Data, AI and robotics systems engineer","alumniOf":"San José State University","sameAs":["https://github.com/ayushgawai","https://www.linkedin.com/in/ayushgawai"]}
+</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- shared SVG defs: hand-drawn filters + hatch pattern. Use class="boil" (animated) or "rough" (static) on line art. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n">
+        <animate attributeName="seed" values="1;7;13" dur="0.42s" calcMode="discrete" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <line x1="0" y1="0" x2="6" y2="0" stroke="#1F2329" stroke-width="1" stroke-opacity=".45"/>
+    </pattern>
+    <pattern id="hatch-blue" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="6" y2="0" stroke="#2346B0" stroke-width="1" stroke-opacity=".5"/>
+    </pattern>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8 5 L1.5 8.8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/>
+    </marker>
+  </defs>
+</svg>
+
+
+<header class="topbar">
+  <a class="topbar-wordmark hand" href="../index.html">Ayush Gawai<span>· field notebook</span></a>
+  <nav class="topnav" data-page="projects" aria-label="Notebook">
+    <a class="topnav-tab topnav-home" data-key="home" href="../index.html" style="--tab:#EFE6C8"><b class="tl">Ayush Gawai</b><b class="ts">Home</b></a>
+    <a class="topnav-tab" data-key="experience" href="../experience.html" style="--tab:#DCE8F2"><b class="tl">Experience</b><b class="ts">Work</b></a>
+    <a class="topnav-tab" data-key="projects" href="../projects.html" style="--tab:#F3D9CF"><b class="tl">Hackathons &amp; Projects</b><b class="ts">Projects</b></a>
+    <a class="topnav-tab" data-key="research" href="../research.html" style="--tab:#E3DDF0"><b class="tl">Research &amp; Publications</b><b class="ts">Research</b></a>
+    <a class="topnav-tab" data-key="media" href="../media.html" style="--tab:#F6E2C9"><b class="tl">Media &amp; Recognition</b><b class="ts">Media</b></a>
+    <a class="topnav-tab" data-key="contact" href="../contact.html" style="--tab:#D9E9F0"><b class="tl">Résumé &amp; Contact</b><b class="ts">Contact</b></a>
+  </nav>
+  <div class="topbar-actions">
+    <span class="topbar-social"><a href="https://github.com/ayushgawai" target="_blank" rel="noopener">GitHub</a><i aria-hidden="true">·</i><a href="https://www.linkedin.com/in/ayushgawai" target="_blank" rel="noopener">LinkedIn</a><i aria-hidden="true">·</i><a href="https://scholar.google.com/citations?hl=en&amp;user=whlMoq8AAAAJ" target="_blank" rel="noopener">Scholar</a></span>
+  </div>
+</header>
+
+
+<main id="main">
+<section class="chapter proj" id="proj" aria-labelledby="proj-title">
+  <header class="chapter-head page">
+    <p class="proj-back"><a class="hand" href="../projects.html">← all hackathons and projects</a></p>
+    <p class="chapter-kicker hand">SJSU DATA 255 · team of four · wildfire camera AI · 2026</p>
+    <h1 id="proj-title" class="chapter-title">SmokeSentry</h1>
+    <p class="chapter-lede">Early wildfire smoke detection from mountaintop cameras: 45 tiles per frame, a frozen DINOv2 encoder trained from frame-level labels, and an 8-frame GRU that treats time as evidence.</p>
+  </header>
+  <div class="page"></div>
+</section>
+<section class="chapter chapter--part ll-page" id="smokesentry" >
+<div class="page part-page">
+<article data-part class="ll" id="p-smokesentry">
+
+      <div class="ll-hero">
+        <div class="ll-film"><button class="video" type="button" data-yt="-1KdbJYoFGY" data-title="SmokeSentry demo" aria-label="Play the SmokeSentry demo"><img src="../assets/img/smokesentry/thumb.webp" alt="" loading="lazy" width="1280" height="720"><span class="video-label">Watch the demo</span></button></div>
+        <div class="ll-side">
+          <ul class="ll-nums">
+            <li><b>4.86 → 2.04</b><span>false-alarm events per camera-hour once the model reads 8 frames, not 1</span></li>
+            <li><b>0.795</b><span>held-out test AP over 57 real fires (8-frame GRU, 3 seeds)</span></li>
+            <li><b>45 tiles</b><span>per frame, each scored by a frozen DINOv2 encoder</span></li>
+            <li><b>51 ms</b><span>per frame on a laptop GPU for all 45 tiles</span></li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn blue" href="#ll-deep" data-open="ll-deep">Technical deep dive</a>
+            <a class="btn" href="https://youtu.be/-1KdbJYoFGY" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn" href="https://github.com/NAMAN-CHHEDA/smokesentry" target="_blank" rel="noopener">Code on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ll-abstract">
+        <p>Mountaintop cameras photograph wildland about once a minute, and the first sign of a fire is often a faint plume a few pixels wide that looks like haze, cloud or glare. SmokeSentry scores every frame in 45 tiles, then <b>treats time as evidence</b>: real smoke grows and stays, while most false triggers flicker for a single frame. It is trained on real archived fires with only one label per frame.</p>
+      </div>
+
+      <!-- the camera, drawn -->
+      <figure class="sketch ss-fig" data-anim>
+        <svg class="ss-svg" viewBox="0 0 1000 570" role="img" aria-labelledby="ss-t">
+          <title id="ss-t">Animated sketch of a mountaintop camera view cut into a 5 by 9 grid of tiles. A cloud drifts past and lights up a few tiles for one frame: the single-frame score jumps over the threshold, but the 8-frame model stays below it. Then a faint plume rises behind a ridge and grows; its tiles warm up frame after frame, the 8-frame score climbs over the threshold and stays there, and the alarm fires.</title>
+          <defs>
+            <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D8EC"/><stop offset="1" stop-color="#EEF0EA"/></linearGradient>
+            <clipPath id="ss-cam"><rect x="40" y="20" width="920" height="320" rx="6"/></clipPath>
+          </defs>
+          <g clip-path="url(#ss-cam)">
+            <rect x="40" y="20" width="920" height="320" fill="url(#ss-sky)"/>
+            <g class="ss-cloud"><path d="M0 0 C10 -26 46 -30 60 -12 C74 -34 118 -30 124 -4 C150 -10 166 14 146 26 L-4 26 C-26 22 -24 2 0 0 Z"/></g>
+            <g class="ss-plume"><circle cx="0" cy="0" r="14"/><circle cx="-10" cy="-26" r="19"/><circle cx="6" cy="-52" r="24"/><circle cx="-6" cy="-84" r="30"/><circle cx="14" cy="-116" r="34"/></g>
+            <path class="ss-ridge3" d="M40 214 L120 196 L190 206 L260 178 L330 192 L420 166 L500 186 L560 170 L640 190 L720 160 L800 182 L880 168 L960 180 L960 340 L40 340 Z"/>
+            <path class="ss-ridge2" d="M40 250 L140 224 L230 240 L330 212 L430 236 L520 216 L610 238 L700 226 L770 246 L860 220 L960 236 L960 340 L40 340 Z"/>
+            <path class="ss-ridge1" d="M40 300 L160 270 L250 286 L380 262 L480 290 L600 276 L720 296 L840 270 L960 288 L960 340 L40 340 Z"/>
+            <g class="ss-tiles"></g>
+          </g>
+          <rect class="ss-camframe" x="40" y="20" width="920" height="320" rx="6"/>
+          <text class="svg-print ss-hud" x="56" y="44">HPWREN camera · 1 frame / min</text>
+          <text class="svg-print ss-hud ss-fno" x="944" y="44" text-anchor="end">frame 0</text>
+          <g class="ss-n ss-cloudnote"><text class="svg-hand ss-red" x="56" y="322">a cloud: one frame says smoke</text></g>
+          <g class="ss-n ss-alert"><rect x="56" y="58" width="200" height="40" rx="5"/><text class="svg-print" x="156" y="85" text-anchor="middle">ALARM</text></g>
+
+          <!-- score timeline -->
+          <path class="ss-axis" d="M80 386 V530 H960"/>
+          <path class="ss-theta" d="M80 450 H960"/>
+          <text class="svg-hand ss-thetat" x="70" y="456" text-anchor="end">θ</text>
+          <rect class="ss-win" x="80" y="388" width="0" height="140" rx="3"/>
+          <text class="svg-hand ss-wint" x="0" y="404" text-anchor="middle">last 8 frames</text>
+          <polyline class="ss-raw" points=""/>
+          <polyline class="ss-gru" points=""/>
+          <text class="svg-print ss-tick" x="960" y="552" text-anchor="end">frames →</text>
+          <g class="ss-key"><path class="ss-raw" d="M90 556 h26"/><text class="svg-hand" x="122" y="561">one frame</text><path class="ss-gru" d="M236 556 h26"/><text class="svg-hand" x="268" y="561">8-frame GRU</text></g>
+        </svg>
+        <p class="ll-status hand ss-status" aria-hidden="true"></p>
+        <figcaption class="hand">a cloud spikes one frame and is ignored; the plume persists, so the alarm fires</figcaption>
+      </figure>
+
+      <h3 class="ll-sub hand">from pixels to an alarm</h3>
+      <div class="ll-loopwrap ss-loopwrap" data-anim>
+        <ol class="ll-loop ss-loop">
+          <li class="ll-st">
+            <svg viewBox="0 0 72 56" aria-hidden="true"><rect class="ink" x="6" y="10" width="60" height="38" rx="4"/><path class="ink" d="M6 38 L22 28 L34 34 L50 22 L66 32"/><circle class="ss-dot" cx="52" cy="18" r="4"/></svg>
+            <h4>Camera</h4>
+            <p>HPWREN mountaintop frame, about one a minute</p>
+          </li>
+          <li class="ll-st">
+            <svg viewBox="0 0 72 56" aria-hidden="true"><rect class="ink" x="6" y="10" width="60" height="38" rx="2"/><path class="ink-thin" d="M18 10 V48 M30 10 V48 M42 10 V48 M54 10 V48 M6 22.6 H66 M6 35.3 H66"/><rect class="ss-hot" x="42" y="22.6" width="12" height="12.7"/></svg>
+            <h4>Tile</h4>
+            <p>5 × 9 grid of 224 px tiles, 20 px overlap</p>
+          </li>
+          <li class="ll-st">
+            <svg viewBox="0 0 72 56" aria-hidden="true"><rect class="ink" x="10" y="12" width="22" height="22" rx="2"/><path class="ink" d="M36 23 H44"/><path class="ink" d="M48 8 V48 M54 14 V42 M60 18 V38"/></svg>
+            <h4>Encode</h4>
+            <p>frozen DINOv2 ViT-S/14, 384-d per tile; frame score = max tile</p>
+          </li>
+          <li class="ll-st">
+            <svg viewBox="0 0 72 56" aria-hidden="true"><path class="ink" d="M8 40 C20 40 22 16 36 16 C50 16 52 40 64 40"/><path class="ink" d="M58 34 L64 40 L58 46"/><circle class="ss-dot" cx="36" cy="16" r="4"/></svg>
+            <h4>Remember</h4>
+            <p>GRU over the last 8 frames and their real time gaps</p>
+          </li>
+          <li class="ll-st">
+            <svg viewBox="0 0 72 56" aria-hidden="true"><path class="ink" d="M36 8 C50 8 52 22 52 32 L58 42 H14 L20 32 C20 22 22 8 36 8 Z"/><path class="ink" d="M30 46 Q36 52 42 46"/></svg>
+            <h4>Alarm</h4>
+            <p>score ≥ θ for k frames; θ and k set on validation only</p>
+          </li>
+        </ol>
+      </div>
+
+      <h3 class="ll-sub hand">what it measured</h3>
+      <div class="avt-res" data-anim>
+        <div class="avt-r">
+          <h4>False-alarm events per camera-hour (test)</h4>
+          <div class="avt-bar"><span>one frame</span><i style="--w:100%"></i><b>4.86</b></div>
+          <div class="avt-bar avt-win"><span>8-frame GRU</span><i style="--w:42%"></i><b>2.04</b></div>
+          <p class="avt-x hand">less than half the false alarms</p>
+        </div>
+        <div class="avt-r">
+          <h4>Average precision on 57 held-out fires</h4>
+          <div class="avt-bar"><span>one frame</span><i style="--w:96%"></i><b>0.762</b></div>
+          <div class="avt-bar avt-win"><span>8-frame GRU</span><i style="--w:100%"></i><b>0.795</b></div>
+          <p class="avt-x hand">time helps, modestly</p>
+        </div>
+        <div class="avt-r">
+          <h4>Same weak labels, two encoders (validation AP)</h4>
+          <div class="avt-bar"><span>MobileNetV3</span><i style="--w:62%"></i><b>0.543</b></div>
+          <div class="avt-bar avt-win"><span>frozen DINOv2</span><i style="--w:100%"></i><b>0.876</b></div>
+          <p class="avt-x hand">MobileNet collapsed; DINOv2 did not</p>
+        </div>
+        <div class="avt-r">
+          <h4>Full 45-tile forward pass, per frame</h4>
+          <div class="avt-bar"><span>laptop CPU</span><i style="--w:100%"></i><b>0.88 s</b></div>
+          <div class="avt-bar avt-win"><span>RTX 5080 laptop</span><i style="--w:6%"></i><b>51 ms</b></div>
+          <p class="avt-x hand">real time with room to spare</p>
+        </div>
+      </div>
+
+      <div class="ll-how">
+        <h3 class="ll-sub hand">how it works</h3>
+        <ul class="ll-howlist">
+          <li><b>Data.</b> Real archived fires from the HPWREN camera network (the FIgLib dataset): 524 sequences, 41,447 frames, split by fire, never by frame.</li>
+          <li><b>Weak labels.</b> FIgLib says only whether a whole frame has smoke. Multiple-instance learning makes the frame score the maximum of its 45 tile scores, so the model learns where smoke is without a single smoke mask.</li>
+          <li><b>Time.</b> A GRU reads each tile's last 8 DINOv2 features with the real gaps between frames, and a cross-tile transformer turns 45 tiles into one smoke probability. LSTM and liquid (CfC) heads were tested too; CfC collapsed in 8 of 12 runs.</li>
+          <li><b>No peeking.</b> Every threshold and alarm rule is chosen on validation, and the held-out test fires are scored once, at those fixed settings.</li>
+          <li><b>Replay.</b> A dashboard replays archived fires frame by frame: the camera view, per-tile scores, the score timeline and the moment the alarm fires, using each run's validation-chosen alarm rule.</li>
+        </ul>
+        <ul class="tags ll-stack" aria-label="Tech stack"><li>Python</li><li>PyTorch</li><li>DINOv2 ViT-S/14</li><li>MobileNetV3</li><li>GRU · LSTM · CfC</li><li>Multiple-instance learning</li><li>YOLO11 (D-Fire)</li><li>Grad-CAM</li><li>FastAPI + WebSockets</li><li>Parquet</li><li>pytest + ruff</li></ul>
+      </div>
+
+      <h3 class="ll-sub hand">from the demo</h3>
+      <div class="ll-shots ss-shots">
+        <figure><img src="../assets/img/smokesentry/replay.webp" alt="The replay dashboard on a held-out fire: camera frame, current smoke score 0.18 below the threshold, and the score timeline." loading="lazy" width="640" height="360"><figcaption><b>Replay dashboard</b> a held-out fire, frame by frame</figcaption></figure>
+        <figure><img src="../assets/img/smokesentry/pooled.webp" alt="A camera frame cut into a 5 by 9 tile grid with three tiles highlighted, feeding tile encoder, MIL pooling and a frame score of 1.00." loading="lazy" width="640" height="360"><figcaption><b>45 tiles, one score</b> trained with one label per frame</figcaption></figure>
+        <figure><img src="../assets/img/smokesentry/alarm.webp" alt="The dashboard with the alarm triggered: a highlighted smoke tile on the ridge and a score of 1.00." loading="lazy" width="640" height="360"><figcaption><b>Alarm</b> raised and held on the plume</figcaption></figure>
+      </div>
+
+      <details class="deep" id="ll-deep"><summary>Technical deep dive</summary><div class="deep-body"><p>Team project for SJSU DATA 255 (four people). I owned the data pipeline and every GPU experiment, the held-out test scoring, the latency benchmarks and the replay dashboard.</p><h4>How it works</h4><ul><li>Data: the FIgLib archive of the HPWREN mountaintop camera network, 524 usable sequences and 41,447 frames, about one frame a minute, resized and cropped to 1856 × 1040. Splits are by fire, never by frame, and the 9 boxed check fires are never trained on.</li><li>Tiling: each frame becomes a 5 × 9 grid of 224 px tiles at stride 204, so neighbours overlap by 20 px and a small plume on a distant ridge is not lost in a wide view.</li><li>Weak supervision: FIgLib gives one label per frame and no smoke masks. The encoder is trained with multiple-instance learning, where the frame score is the maximum of its 45 tile scores. Positives in the first 180 s after ignition, which are often visually empty at tile scale, are left out of the training loss.</li><li>Encoders: MobileNetV3-Large collapsed under weak labels (validation AP 0.543, ROC-AUC 0.557) while its tuned F1 looked fine, because F1 on a roughly 50% positive split rewards always-positive. The tile labels held zero positive tiles. A frozen DINOv2 ViT-S/14 reached validation AP 0.876 under the same labels and became the encoder for the temporal study. Its 384-d tile features are cached once, so temporal heads train in minutes.</li><li>Time: a GRU reads each tile&#x27;s last 8 features together with the real gaps between frames, and a cross-tile transformer combines 45 tiles into one smoke probability. The 8-frame window adds about 0.03 test AP over the single-frame encoder (the 95% interval over fires excludes zero) and cuts false-alarm events from 4.86 to 2.04 per camera-hour. Four-frame windows did not help, and the liquid CfC head collapsed to a constant in 8 of 12 runs.</li><li>Evaluation discipline: thresholds and the alarm rule (score at least θ for k consecutive frames) are chosen on validation only. Every finished model, both encoders, the detector and all 42 temporal runs, was scored once on test at its validation-fixed settings, so nothing was picked on test.</li><li>My part: the data pipeline and every GPU experiment. I downloaded and indexed FIgLib and audited the data facts, trained the MobileNetV3 and frozen DINOv2 encoders and built their feature caches, ran the 42-run temporal sweep, scored every model once on test, benchmarked latency on GPU and CPU (51.42 ms and 0.88 s per frame, forward pass only), and built the replay dashboard used in the demo: it replays archived fires with each run&#x27;s validation-chosen alarm rule over a WebSocket and validates every input.</li><li>Team: one teammate set up the repository, the sweep tooling, the operating-point analysis and the report; one built the DINOv2 encoder support and the latency tooling and reviewed for correctness; one trained the D-Fire YOLO11 detector, produced the Grad-CAM explanations and tagged cloudy fires.</li></ul><h4>Design calls</h4><ul class="ll-calls"><li><b>Time as evidence.</b> Real smoke grows and persists while clouds and glare flicker, so the alarm reads 8 frames, not 1.</li><li><b>Tiles, not the whole view.</b> A plume a few pixels wide survives in a 224 px tile; it vanishes in a downscaled panorama.</li><li><b>Learn from frame labels.</b> Multiple-instance learning lets the model find smoke tiles with no masks at all.</li><li><b>Validation picks, test reports.</b> Every threshold and alarm rule is fixed on validation; test is scored once.</li><li><b>AP over F1.</b> Model selection uses average precision, because F1 on a balanced split rewards a collapsed always-positive model.</li></ul></div></details>
+    </article>
+</div>
+</section>
+<section class="chapter proj proj-tail" aria-label="More about SmokeSentry">
+  <div class="page">
+    
+    
+    <p class="proj-rel hand">same territory: <a class="rel-link" href="../project/sentinel.html">Sentinel AI</a><a class="rel-link" href="../project/carbonshift.html">CarbonShift</a><a class="rel-link" href="../project/av-label-triage.html">AV Label Triage</a></p>
+    <p class="proj-back"><a class="hand" href="../projects.html">← all hackathons and projects</a></p>
+  </div>
+</section>
+</main>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

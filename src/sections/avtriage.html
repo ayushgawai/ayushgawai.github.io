@@ -1,0 +1,214 @@
+<section class="chapter" id="avtriage" aria-label="How AV Label Triage works">
+  <div class="page">
+    <article class="ll" id="p-avtriage">
+
+      <!-- film + the four numbers that matter -->
+      <div class="ll-hero">
+        <div class="ll-film"><!-- @film --></div>
+        <div class="ll-side">
+          <ul class="ll-nums">
+            <li><b>1 in 16</b><span>KITTI evaluation images hides an unlabeled pedestrian or cyclist</span></li>
+            <li><b>3.7×</b><span>more missing people found than random review, same 500-image budget</span></li>
+            <li><b>300 = 600</b><span>a 300-image audit is as precise as a 600-image random one</span></li>
+            <li><b>0 wrong</b><span>accept or reject calls in 20,500 simulated KITTI deliveries</span></li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn blue" href="#ll-deep" data-open="ll-deep">Technical deep dive</a>
+            <a class="btn" href="https://youtu.be/IE9dQSowqz4" target="_blank" rel="noopener">Watch on YouTube</a><!-- @repo -->
+          </div>
+        </div>
+      </div>
+
+      <!-- what it is -->
+      <div class="ll-abstract">
+        <p>Perception teams buy labels by the batch, and the costliest mistake in a batch is a person with no box. On KITTI, <b>1 in 16</b> evaluation images hides one. Every delivery raises three questions: where are the misses, how bad is this batch, and should we accept it or send it back? AV Label Triage answers all three with a number and a stated guarantee, not a spot check and a gut call.</p>
+      </div>
+
+      <!-- the three questions, drawn -->
+      <div class="av3" data-anim>
+        <figure class="av3-p" data-k="0">
+          <h4><span>1</span> Find the misses</h4>
+          <svg class="av3-svg" viewBox="0 0 400 300" role="img" aria-labelledby="av3-t1">
+            <title id="av3-t1">A street frame with two pedestrians. One already has a green label box, the other has none. Three overlapping tiles sweep across the frame, three detectors box both people, the labeled one is dropped and the unlabeled one gets a red MISSING PERSON box and goes to the top of the repair queue.</title>
+            <rect class="av3-frame" x="14" y="20" width="372" height="200" rx="4"/>
+            <path class="av3-faint" d="M14 112 L386 112 M30 112 V70 H72 V112 M78 112 V52 H118 V112 M290 112 V60 H330 V112 M336 112 V78 H372 V112"/>
+            <path class="av3-ink" d="M118 220 L186 112 M282 220 L214 112"/>
+            <path class="av3-dash" d="M200 124 V138 M200 152 V170 M200 186 V212"/>
+            <path class="av3-ink av3-fillc" d="M26 206 L28 186 Q30 176 42 174 L58 160 Q64 156 76 156 L98 156 Q108 157 114 168 L120 176 Q126 180 126 190 L126 206 Z"/>
+            <circle class="av3-ink av3-fillc" cx="50" cy="206" r="9"/><circle class="av3-ink av3-fillc" cx="104" cy="206" r="9"/>
+            <g class="av3-ped"><circle cx="251" cy="146" r="6.5"/><path d="M246 154 Q244 170 246 182 L256 182 Q258 168 256 154 Z"/><path d="M248 182 L245 206 M254 182 L258 206 M246 158 L240 176 M256 158 L262 174"/></g>
+            <g class="av3-ped"><circle cx="339" cy="144" r="6.5"/><path d="M334 152 Q332 168 334 180 L344 180 Q346 166 344 152 Z"/><path d="M336 180 L333 206 M342 180 L346 206 M334 156 L328 174 M344 156 L352 170"/></g>
+            <rect class="av3-gt" x="238" y="134" width="26" height="76" rx="2"/>
+            <text class="svg-hand av3-gtt" x="251" y="128" text-anchor="middle">label</text>
+            <g class="av3-tiles"><rect x="18" y="24" width="140" height="192"/><rect x="130" y="24" width="140" height="192"/><rect x="242" y="24" width="140" height="192"/></g>
+            <g class="av3-det av3-detA"><rect x="236" y="132" width="30" height="80"/><rect x="239" y="135" width="25" height="76"/><rect x="234" y="136" width="33" height="73"/></g>
+            <g class="av3-det av3-detB"><rect x="324" y="130" width="30" height="80"/><rect x="327" y="133" width="25" height="76"/><rect x="322" y="134" width="33" height="73"/></g>
+            <text class="svg-hand av3-n av3-drop" x="196" y="250" text-anchor="middle">matches a label: dropped</text>
+            <g class="av3-n av3-miss">
+              <rect class="av3-missbox" x="323" y="131" width="32" height="80" rx="2"/>
+              <rect class="av3-misstag" x="282" y="108" width="100" height="18" rx="2"/>
+              <text class="svg-print av3-misst" x="332" y="121" text-anchor="middle">MISSING · PERSON</text>
+            </g>
+            <g class="av3-n av3-q">
+              <rect class="av3-qcard" x="36" y="238" width="328" height="44" rx="5"/>
+              <text class="svg-print av3-qt" x="52" y="266">#1 in the repair queue</text>
+              <text class="svg-hand av3-qs" x="350" y="266" text-anchor="end">3 of 3 agree</text>
+            </g>
+          </svg>
+          <p class="av3-cap">full frame + 3 overlapping tiles · 3 detectors · drop what's labeled · rank by agreement</p>
+        </figure>
+
+        <figure class="av3-p" data-k="1">
+          <h4><span>2</span> Certify the rate</h4>
+          <svg class="av3-svg" viewBox="0 0 400 300" role="img" aria-labelledby="av3-t2">
+            <title id="av3-t2">The queue sorts every image into high, medium and low risk bands. The audit samples hardest in the high band. A random audit needs 600 images for an interval of a given width; the risk-band audit gets the same width with 300.</title>
+            <rect class="av3-band av3-bh" x="14" y="20" width="372" height="46" rx="4"/>
+            <rect class="av3-band av3-bm" x="14" y="74" width="372" height="46" rx="4"/>
+            <rect class="av3-band av3-bl" x="14" y="128" width="372" height="46" rx="4"/>
+            <text class="svg-hand av3-bt" x="26" y="49">high risk</text>
+            <text class="svg-hand av3-bt" x="26" y="103">medium</text>
+            <text class="svg-hand av3-bt" x="26" y="157">low</text>
+            <g class="av3-sq"></g>
+            <g class="av3-n av3-ci1">
+              <text class="svg-hand av3-cit" x="20" y="214">random audit</text>
+              <text class="svg-print av3-cin" x="20" y="232">600 images</text>
+              <path class="av3-ci" d="M170 214 H330 M170 206 V222 M330 206 V222"/><circle class="av3-cid" cx="250" cy="214" r="5"/>
+            </g>
+            <g class="av3-n av3-ci2">
+              <text class="svg-hand av3-cit av3-cit2" x="20" y="266">risk-band audit</text>
+              <text class="svg-print av3-cin" x="20" y="284">300 images</text>
+              <path class="av3-ci av3-ci-g" d="M170 266 H330 M170 258 V274 M330 258 V274"/><circle class="av3-cid av3-cid-g" cx="250" cy="266" r="5"/>
+            </g>
+            <text class="svg-hand av3-n av3-same" x="250" y="246" text-anchor="middle">same precision</text>
+          </svg>
+          <p class="av3-cap">queue risk bands steer a stratified, prediction-powered audit</p>
+        </figure>
+
+        <figure class="av3-p" data-k="2">
+          <h4><span>3</span> Decide the delivery</h4>
+          <svg class="av3-svg" viewBox="0 0 400 300" role="img" aria-labelledby="av3-t3">
+            <title id="av3-t3">Live run on KITTI drive 0101: images are audited in an order fixed in advance. The upper bound on the defect rate falls as each image is checked and drops below the 10 percent contract after 131 of 577 images: ACCEPT. 446 images were never opened.</title>
+            <defs><clipPath id="av3-clip"><rect class="av3-cliprect" x="0" y="0" width="400" height="300"/></clipPath></defs>
+            <path class="av3-axis" d="M50 36 V240 H372"/>
+            <path class="av3-grid" d="M50 40 H372 M50 80 H372 M50 120 H372 M50 160 H372"/>
+            <text class="svg-print av3-tick" x="42" y="44" text-anchor="end">50%</text>
+            <text class="svg-print av3-tick" x="42" y="124" text-anchor="end">30%</text>
+            <text class="svg-print av3-tick" x="42" y="204" text-anchor="end">10%</text>
+            <text class="svg-print av3-tick" x="42" y="244" text-anchor="end">0</text>
+            <text class="svg-print av3-tick" x="372" y="258" text-anchor="end">images audited →</text>
+            <path class="av3-tau" d="M50 200 H372"/>
+            <text class="svg-hand av3-taut" x="200" y="222" text-anchor="middle">contract: at most 10% defective</text>
+            <g clip-path="url(#av3-clip)">
+              <path class="av3-area" d="M50 40 L66 40 L74 80 L86 108 L98 124 L110 128 L126 140 L142 148 L160 160 L178 168 L198 176 L222 184 L246 190 L270 195.2 L294 198.4 L312 200.4 L312 232.8 L270 234 L210 236 L130 238.8 L50 240 Z"/>
+              <path class="av3-ub" d="M50 40 L66 40 L74 80 L86 108 L98 124 L110 128 L126 140 L142 148 L160 160 L178 168 L198 176 L222 184 L246 190 L270 195.2 L294 198.4 L312 200.4"/>
+            </g>
+            <circle class="av3-n av3-end" cx="312" cy="200.4" r="5.5"/>
+            <text class="svg-print av3-count" x="60" y="276">n = 0 / 577</text>
+            <g class="av3-n av3-stamp" transform="rotate(-7 268 92)">
+              <rect x="196" y="66" width="150" height="50" rx="4"/>
+              <text class="svg-print" x="271" y="100" text-anchor="middle">ACCEPT</text>
+            </g>
+            <text class="svg-hand av3-n av3-never" x="372" y="290" text-anchor="end">446 images never opened</text>
+          </svg>
+          <p class="av3-cap">real run, KITTI drive 0101: anytime-valid, so stopping early is safe</p>
+        </figure>
+      </div>
+
+      <!-- how the pieces connect -->
+      <h3 class="ll-sub hand">how it fits together</h3>
+      <div class="avt-arch" data-anim>
+        <div class="avt-lane" style="--c: var(--red)">
+          <p class="avt-lt hand">find</p>
+          <ol>
+            <li style="--i:0"><b>Delivery</b>images + COCO boxes</li>
+            <li style="--i:1"><b>Tile</b>full frame + 3 overlapping crops</li>
+            <li style="--i:2"><b>Detect</b>Grounding DINO · LLMDet · OWLv2</li>
+            <li style="--i:3"><b>Filter</b>drop anything already labeled</li>
+            <li style="--i:4"><b>Rank</b>by how strongly detectors agree</li>
+            <li style="--i:5"><b>Review</b>keyboard review app</li>
+          </ol>
+        </div>
+        <div class="avt-lane" style="--c: var(--blue)">
+          <p class="avt-lt hand">certify</p>
+          <ol>
+            <li style="--i:1"><b>Bands</b>queue scores → risk strata</li>
+            <li style="--i:2"><b>Sample</b>more where defects hide</li>
+            <li style="--i:3"><b>Estimate</b>prediction-powered, finite population</li>
+            <li style="--i:4"><b>Report</b>defect rate + interval</li>
+          </ol>
+        </div>
+        <div class="avt-lane" style="--c: var(--green)">
+          <p class="avt-lt hand">decide</p>
+          <ol>
+            <li style="--i:1"><b>Freeze</b>random order hashed up front</li>
+            <li style="--i:2"><b>Audit</b>blind, one image at a time</li>
+            <li style="--i:3"><b>Bound</b>betting confidence sequence</li>
+            <li style="--i:4"><b>Verdict</b>ACCEPT · REJECT · KEEP AUDITING</li>
+          </ol>
+        </div>
+        <div class="avt-lane" style="--c: #8A6A1F">
+          <p class="avt-lt hand">ask</p>
+          <ol>
+            <li style="--i:1"><b>Warehouse</b>results into PostgreSQL</li>
+            <li style="--i:2"><b>Ontology</b>NVIDIA Auto Ontology over MCP</li>
+            <li style="--i:3"><b>Answer</b>plain-English questions, 6 of 6</li>
+            <li style="--i:4"><b>Guard</b>"who caused it?" is refused</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- results -->
+      <h3 class="ll-sub hand">what it measured</h3>
+      <div class="avt-res" data-anim>
+        <div class="avt-r">
+          <h4>Missing people found in 500 suggestions</h4>
+          <div class="avt-bar"><span>random review</span><i style="--w:27%"></i><b>0.076</b></div>
+          <div class="avt-bar avt-win"><span>AV Label Triage</span><i style="--w:100%"></i><b>0.281</b></div>
+          <p class="avt-x hand">3.7× the recall</p>
+        </div>
+        <div class="avt-r">
+          <h4>Missing-person AP vs the closest published method</h4>
+          <div class="avt-bar"><span>prior protocol</span><i style="--w:5%"></i><b>0.015</b></div>
+          <div class="avt-bar avt-win"><span>AV Label Triage</span><i style="--w:100%"></i><b>0.286</b></div>
+          <p class="avt-x hand">19× the AP</p>
+        </div>
+        <div class="avt-r">
+          <h4>Images for the same audit precision</h4>
+          <div class="avt-bar"><span>random audit</span><i style="--w:100%"></i><b>600</b></div>
+          <div class="avt-bar avt-win"><span>risk-band audit</span><i style="--w:50%"></i><b>300</b></div>
+          <p class="avt-x hand">half the reviewing</p>
+        </div>
+        <div class="avt-r">
+          <h4>Live run, KITTI drive 0101</h4>
+          <div class="avt-bar"><span>images in the drive</span><i style="--w:100%"></i><b>577</b></div>
+          <div class="avt-bar avt-win"><span>audited to ACCEPT</span><i style="--w:23%"></i><b>131</b></div>
+          <p class="avt-x hand">3 in 4 never opened</p>
+        </div>
+      </div>
+
+      <!-- how it works, the technical short version -->
+      <div class="ll-how">
+        <h3 class="ll-sub hand">how it works</h3>
+        <ul class="ll-howlist">
+          <li><b>Find.</b> Each image is scanned whole and as three overlapping 640 px tiles by three open-vocabulary detectors, picked out of seven on held-out development drives by a rule written before any test. Boxes that match an existing label are dropped; the rest are ranked by detector agreement.</li>
+          <li><b>Certify.</b> The queue's scores sort images into risk bands, and a stratified, prediction-powered audit estimates the share of defective images with a finite-population confidence interval.</li>
+          <li><b>Decide.</b> Images are audited blind in a random order hashed before the audit starts. A betting confidence sequence returns ACCEPT, REJECT or KEEP AUDITING and stays valid however early you stop.</li>
+          <li><b>Ask.</b> Results load into a PostgreSQL warehouse behind NVIDIA Auto Ontology. Over MCP it answered 6 of 6 golden questions in four live runs, and a deterministic guard refuses causal questions the data cannot support.</li>
+          <li><b>Honest numbers.</b> Frozen on KITTI, the same pipeline ran unchanged on Cityscapes and nuImages. Negative results stay in: newer detectors were not measurably better than a 2023 stack, and two COCO re-labelings agree only at κ = 0.65. 180+ tests; every number regenerates from code.</li>
+        </ul>
+        <ul class="tags ll-stack" aria-label="Tech stack"><li>Python</li><li>PyTorch</li><li>Transformers</li><li>Grounding DINO</li><li>LLMDet</li><li>OWLv2</li><li>Typer CLI</li><li>FastAPI</li><li>React + TypeScript</li><li>SQLite + Parquet</li><li>PostgreSQL</li><li>NVIDIA Auto Ontology (MCP)</li><li>NVIDIA NIM</li><li>Docker</li><li>pytest</li></ul>
+      </div>
+
+      <!-- frames from the film -->
+      <h3 class="ll-sub hand">from the film</h3>
+      <div class="ll-shots">
+        <figure><img src="assets/img/avtriage/kitti-miss.webp" alt="A KITTI street frame with a red MISSING PERSON box on a man beside a truck, and a zoomed inset." loading="lazy" width="960" height="540"><figcaption><b>KITTI missed this person</b> one of 1 in 16 evaluation images</figcaption></figure>
+        <figure><img src="assets/img/avtriage/find.webp" alt="Detection pass on a KITTI frame: tiles and detector boxes, with the steps frame, tiles, detect, filter, rank below." loading="lazy" width="960" height="540"><figcaption><b>Under the hood</b> tiles, three detectors, agreement ranking</figcaption></figure>
+        <figure><img src="assets/img/avtriage/live-run.webp" alt="Live run panel: 131 of 577 images audited, the upper bound falling below the 10 percent contract line and an ACCEPT stamp." loading="lazy" width="960" height="540"><figcaption><b>One drive, one decision</b> ACCEPT after 131 of 577</figcaption></figure>
+        <figure><img src="assets/img/avtriage/trust.webp" alt="A checklist of four enforced rules beside a screenshot of the blind review app." loading="lazy" width="960" height="540"><figcaption><b>Hard rules</b> predeclared, hashed, blinded, reproducible</figcaption></figure>
+      </div>
+
+      <!-- @deep -->
+    </article>
+  </div>
+</section>
